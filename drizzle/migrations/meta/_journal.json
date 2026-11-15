@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794734026712,
+      "tag": "0000_lock_visits_and_gallery_storage",
+      "breakpoints": true
+    }
+  ]
+}
