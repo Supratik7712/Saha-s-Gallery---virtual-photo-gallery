@@ -18,6 +18,7 @@ import { VisitorStats } from "@/components/gallery/visitor-stats";
 
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: `Curator Studio — ${site.name}` },

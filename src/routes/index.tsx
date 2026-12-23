@@ -22,6 +22,7 @@ const searchSchema = z.object({
 
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   validateSearch: zodValidator(searchSchema),
   loader: ({ context }) => context.queryClient.ensureQueryData(mediaQueryOptions),
   head: () => ({
