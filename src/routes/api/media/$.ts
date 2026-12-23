@@ -7,7 +7,6 @@ import { createFileRoute } from "@tanstack/react-router";
  * and HTTP Range support so videos can be seeked.
  */
 export const Route = createFileRoute("/api/media/$")({
-  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ params, request }) => {
