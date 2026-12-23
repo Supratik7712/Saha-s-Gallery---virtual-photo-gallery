@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      curator_passkeys: {
+        Row: {
+          counter: number
+          created_at: string
+          credential_id: string
+          id: string
+          label: string
+          last_used_at: string | null
+          public_key: string
+          rp_id: string
+          transports: string[]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          counter?: number
+          created_at?: string
+          credential_id: string
+          id?: string
+          label?: string
+          last_used_at?: string | null
+          public_key: string
+          rp_id: string
+          transports?: string[]
+          user_id: string
+        }
+        Update: {
+          counter?: number
+          created_at?: string
+          credential_id?: string
+          id?: string
+          label?: string
+          last_used_at?: string | null
+          public_key?: string
+          rp_id?: string
+          transports?: string[]
+          user_id?: string
+        }
+        Relationships: []
+      }
       gallery_visits: {
         Row: {
           created_at: string
@@ -79,6 +119,37 @@ export type Database = {
           taken_year?: number | null
           title?: string
           width?: number | null
+        }
+        Relationships: []
+      }
+      passkey_challenges: {
+        Row: {
+          challenge: string
+          created_at: string
+          expires_at: string
+          id: string
+          purpose: string
+          rp_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          challenge: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          purpose: string
+          rp_id: string
+          user_id?: string | null
+        }
+        Update: {
+          challenge?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          purpose?: string
+          rp_id?: string
+          user_id?: string | null
         }
         Relationships: []
       }

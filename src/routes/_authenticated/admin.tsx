@@ -15,6 +15,7 @@ import {
 import { mediaQueryOptions, mediaUrl, type MediaItem } from "@/lib/media";
 import { site } from "@/lib/site";
 import { VisitorStats } from "@/components/gallery/visitor-stats";
+import { PasskeyPanel } from "@/components/gallery/passkey-panel";
 
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -312,6 +313,7 @@ function AdminStudio({ email }: { email: string | null }) {
 
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <VisitorStats />
+        <PasskeyPanel />
         <section className="border border-border/50 p-4 sm:p-6 md:p-10">
 
           <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
