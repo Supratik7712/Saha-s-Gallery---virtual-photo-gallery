@@ -1,11 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { isPublishedGalleryFile } from "@/lib/media-access";
+
 const BUCKET = "gallery";
 const ALLOWED_WIDTHS = new Set([480, 800, 1200]);
 
 /**
  * Public media stream for the private "gallery" storage bucket.
- * Gallery content is intentionally public. Files are piped straight from
+ * Gallery content is intentionally public, but only files that belong to a
+ * published gallery item are served; any other object in the bucket is a 404.
+ * Files are piped straight from
  * storage (never buffered in memory), with long-lived cache headers, HTTP
  * Range passthrough so videos start and seek quickly, optional forced
  * download (?download=1) and optional smaller photo copies (?w=800).
@@ -21,7 +25,12 @@ export const Route = createFileRoute("/api/media/$")({
 
         const baseUrl = process.env["SUPABASE_URL"];
         const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-        if (!baseUrl || !key) return new Response("Unavailable", { status: 503 });
+        const publicKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
+        if (!baseUrl || !key || !publicKey) return new Response("Unavailable", { status: 503 });
+
+        if (!(await isPublishedGalleryFile(path, { baseUrl, publicKey }))) {
+          return new Response("Not found", { status: 404 });
+        }
 
         const authHeaders = new Headers({ apikey: key });
         // New-style keys are opaque and travel as apikey only.
