@@ -18,7 +18,7 @@ export function Hero() {
       <div className="animate-reveal relative z-10 text-center">
         <h1 className="font-display text-5xl leading-none text-balance italic min-[390px]:text-6xl sm:text-7xl lg:text-8xl xl:text-9xl">
           <span className="block">{site.name}</span>
-          <span className="mt-5 block font-sans text-base not-italic sm:text-lg">
+          <span className="mt-4 block font-display text-lg font-semibold leading-snug tracking-wide text-foreground/80 italic sm:mt-5 sm:text-2xl lg:text-[1.75rem]">
             A Virtual Experience of Photography &amp; Film
           </span>
         </h1>
