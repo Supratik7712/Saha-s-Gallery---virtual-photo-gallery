@@ -51,7 +51,7 @@ export function ContactSection() {
             <ContactRow
               icon={<Heart className="h-4 w-4" aria-hidden="true" />}
               label="Support"
-              value="Leave a tip on Bondin"
+              value="Leave a tip on Razorpay"
               href={site.supportUrl}
               external
             />
