@@ -6,7 +6,7 @@ import { ExternalLink } from "./external-link";
 
 export function SiteNav() {
   return (
-    <nav className="fixed top-0 z-50 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 bg-background/85 px-4 py-2 text-foreground backdrop-blur-md sm:py-3 sm:px-6">
+    <nav className="fixed top-0 z-50 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 bg-background/95 px-4 py-2 text-foreground sm:py-3 sm:px-6">
       <Link
         to="/"
         className="min-w-0 truncate font-mono text-[9px] uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.3em]"

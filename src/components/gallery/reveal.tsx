@@ -22,7 +22,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.05, rootMargin: "0px 0px 120px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -35,7 +35,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
       style={{
         opacity: visible ? undefined : 0,
         animation: visible
-          ? `reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms both`
+          ? `reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms both`
           : undefined,
       }}
     >

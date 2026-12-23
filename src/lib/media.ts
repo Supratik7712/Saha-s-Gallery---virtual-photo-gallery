@@ -27,6 +27,11 @@ export function mediaUrl(filePath: string): string {
     .join("/")}`;
 }
 
+/** Smaller copy of a photo for the grid; falls back to the original on the server. */
+export function mediaThumbUrl(filePath: string, width = 800): string {
+  return `${mediaUrl(filePath)}?w=${width}`;
+}
+
 /** Same stream, but served with Content-Disposition: attachment. */
 export function mediaDownloadUrl(filePath: string): string {
   return `${mediaUrl(filePath)}?download=1`;

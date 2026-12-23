@@ -1,6 +1,6 @@
 import { Download, Play, Search, X } from "lucide-react";
 
-import { mediaDownloadUrl, mediaUrl, type MediaItem } from "@/lib/media";
+import { mediaDownloadUrl, mediaThumbUrl, mediaUrl, type MediaItem } from "@/lib/media";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "./reveal";
@@ -125,12 +125,12 @@ function GalleryCard({ item, index, onSelect }: GalleryCardProps) {
   const meta = [item.location, item.taken_year].filter(Boolean).join(" · ");
 
   return (
-    <Reveal className="group" delay={(index % 3) * 100}>
+    <Reveal className="group" delay={(index % 3) * 60}>
       <button
         type="button"
         onClick={() => onSelect(item.id)}
         aria-label={`Open ${item.title}`}
-        className="relative block aspect-[4/5] w-full cursor-crosshair overflow-hidden border border-border/50 bg-secondary text-left ring-accent/0 transition-all duration-500 hover:border-accent/40 hover:ring-1 hover:ring-accent/40"
+        className="relative block aspect-[4/5] w-full cursor-crosshair overflow-hidden border border-border/50 bg-secondary text-left transition-colors duration-300 hover:border-accent"
       >
         {item.media_type === "video" ? (
           <video
@@ -145,16 +145,17 @@ function GalleryCard({ item, index, onSelect }: GalleryCardProps) {
           />
         ) : (
           <img
-            src={mediaUrl(item.file_path)}
+            src={mediaThumbUrl(item.file_path)}
             alt={item.caption ? `${item.title} — ${item.caption}` : item.title}
             loading="lazy"
             decoding="async"
+            {...(item.width && item.height ? { width: item.width, height: item.height } : {})}
             className="h-full w-full object-contain"
           />
         )}
 
         {item.media_type === "video" ? (
-          <span className="absolute top-4 right-4 flex items-center gap-2 bg-background/70 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-foreground backdrop-blur-sm">
+          <span className="absolute top-4 right-4 flex items-center gap-2 bg-background/85 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-foreground">
             <Play className="h-3 w-3" aria-hidden="true" />
             Motion
           </span>
@@ -162,10 +163,10 @@ function GalleryCard({ item, index, onSelect }: GalleryCardProps) {
 
         {/* Gradient scrim + title reveal */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <h3 className="truncate font-display text-xl italic text-foreground">{item.title}</h3>
           {meta ? (
             <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.25em] text-accent">

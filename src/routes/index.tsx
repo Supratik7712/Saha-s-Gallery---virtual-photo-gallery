@@ -26,17 +26,17 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(mediaQueryOptions),
   head: () => ({
     meta: [
-      { title: "Saha's Gallery — A Virtual Exhibition of What I See Through My Lens" },
+      { title: "Saha's Gallery — A Virtual Experience of Photography & Film" },
       {
         name: "description",
         content:
-          "Saha Gallery is a virtual exhibition of photography and film. Browse the frames, read their stories, and download every piece in full quality — free.",
+          "Saha's Gallery is a virtual experience of photography and film. Browse the frames, read their stories, and download every piece in full quality — free.",
       },
-      { property: "og:title", content: "Saha Gallery — A Virtual Exhibition of Light & Shadow" },
+      { property: "og:title", content: "Saha's Gallery — A Virtual Experience of Photography & Film" },
       {
         property: "og:description",
         content:
-          "A virtual exhibition of photography and film. Browse the frames, read their stories, and download every piece in full quality — free.",
+          "A virtual experience of photography and film. Browse the frames, read their stories, and download every piece in full quality — free.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

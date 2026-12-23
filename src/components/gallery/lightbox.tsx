@@ -49,7 +49,7 @@ export function Lightbox({ items, currentId, onClose, onNavigate }: LightboxProp
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
-      className="animate-reveal fixed inset-0 z-[100] overflow-y-auto bg-background/95 px-4 py-20 backdrop-blur-sm sm:px-6 md:flex md:items-center md:justify-center md:py-16 [animation-duration:300ms]"
+      className="animate-reveal fixed inset-0 z-[100] overflow-y-auto bg-background/97 px-4 py-20 sm:px-6 md:flex md:items-center md:justify-center md:py-16 [animation-duration:300ms]"
       onClick={onClose}
     >
       <button
@@ -57,7 +57,7 @@ export function Lightbox({ items, currentId, onClose, onNavigate }: LightboxProp
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="fixed top-4 right-4 z-10 flex min-h-11 items-center gap-2 bg-background/80 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-sm transition-colors hover:text-accent sm:top-6 sm:right-6 sm:tracking-[0.3em]"
+        className="fixed top-4 right-4 z-10 flex min-h-11 items-center gap-2 bg-background/90 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-accent sm:top-6 sm:right-6 sm:tracking-[0.3em]"
       >
         Close
         <X className="h-4 w-4" aria-hidden="true" />

@@ -140,10 +140,10 @@
 
 @keyframes slide-in {
   from {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
   }
   to {
-    clip-path: inset(0 0% 0 0);
+    opacity: 1;
   }
 }
 
@@ -163,6 +163,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {

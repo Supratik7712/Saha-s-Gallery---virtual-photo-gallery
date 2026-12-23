@@ -6,7 +6,7 @@ export const site = {
   name: "Saha's Gallery",
   navLabel: "S.SAHA / 2027",
   copyrightYear: 2027,
-  tagline: "A VIRTUAL EXPERIENCE OF WHAT I SEE THROUGH MY LENS.\nA PART OF S.SAHA PHOTOGRAPHY.",
+  tagline: "WHAT I SEE THROUGH MY LENS.\nA PART OF S.SAHA PHOTOGRAPHY.",
   intro: "",
   instagramHandle: "@S.SAHA_PHOTOGRAPHY",
   instagramUrl: "https://www.instagram.com/s.saha_photography/",
