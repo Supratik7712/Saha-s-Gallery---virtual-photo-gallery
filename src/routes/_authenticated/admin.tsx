@@ -387,7 +387,7 @@ function AdminStudio({ email }: { email: string | null }) {
                     value={takenYear}
                     onChange={(event) => setTakenYear(event.target.value)}
                     className={inputClass}
-                    placeholder="2026"
+                    placeholder="2027"
                     inputMode="numeric"
                   />
                 </div>
