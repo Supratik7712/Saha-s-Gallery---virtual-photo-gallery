@@ -14,12 +14,10 @@ import { ContactSection } from "@/components/gallery/contact-section";
 import { SiteFooter } from "@/components/gallery/site-footer";
 import { VisitTracker } from "@/components/gallery/visit-tracker";
 
-
 const searchSchema = z.object({
-  tab: fallback(z.string(), "photos").default("photos"),
+  tab: z.enum(["photos", "videos"]).optional(),
   item: z.string().optional(),
 });
-
 
 export const Route = createFileRoute("/")({
   validateSearch: zodValidator(searchSchema),
@@ -89,14 +87,17 @@ function GalleryPage() {
   const visible = activeTab === "photos" ? photos : videos;
 
   const openItem = (search as any).item ? items.find((item) => item.id === (search as any).item) : undefined;
-  const lightboxList =
-    openItem && visible.some((item) => item.id === openItem.id) ? visible : items;
+  const lightboxList = openItem && visible.some((item) => item.id === openItem.id) ? visible : items;
 
   const setTab = useCallback(
     (tab: "photos" | "videos") => {
       void navigate({
         resetScroll: false,
-        search: (prev: { tab: string; item?: string }) => ({ ...prev, tab, item: undefined }),
+        search: (prev: { tab?: string; item?: string }) => ({
+          ...prev,
+          tab: tab === "videos" ? "videos" : undefined,
+          item: undefined,
+        }),
       });
     },
     [navigate],
@@ -105,7 +106,7 @@ function GalleryPage() {
     (id: string) => {
       void navigate({
         resetScroll: false,
-        search: (prev: { tab: string; item?: string }) => ({ ...prev, item: id }),
+        search: (prev: { tab?: string; item?: string }) => ({ ...prev, item: id }),
       });
     },
     [navigate],
@@ -113,7 +114,7 @@ function GalleryPage() {
   const closeItem = useCallback(() => {
     void navigate({
       resetScroll: false,
-      search: (prev: { tab: string; item?: string }) => ({ ...prev, item: undefined }),
+      search: (prev: { tab?: string; item?: string }) => ({ ...prev, item: undefined }),
     });
   }, [navigate]);
 
@@ -139,12 +140,7 @@ function GalleryPage() {
       </main>
       <SiteFooter />
       {openItem ? (
-        <Lightbox
-          items={lightboxList}
-          currentId={openItem.id}
-          onClose={closeItem}
-          onNavigate={openItemById}
-        />
+        <Lightbox items={lightboxList} currentId={openItem.id} onClose={closeItem} onNavigate={openItemById} />
       ) : null}
     </div>
   );
